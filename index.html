@@ -3,22 +3,24 @@
     max-width: 850px;
     margin: 60px auto;
     padding: 0 20px;
+    font-family: ui-monospace, "Courier New", monospace;
+    color: #222;
   }
 
-  .mood-index {
+  .mood-index,
+  .mood-index ul {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 16px;
+  }
+
+  .mood-index {
     margin-bottom: 12px;
-    color: #333;
     font-size: 14px;
   }
 
   .mood-index ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -30,6 +32,15 @@
     gap: 6px;
   }
 
+  .mood-dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--mood-color);
+    flex-shrink: 0;
+  }
+
   .blog-post {
     display: flex;
     align-items: center;
@@ -38,11 +49,9 @@
     border-bottom: 1px solid #e8e8e8;
   }
 
-  .post-icon {
+  .blog-post .post-icon {
     width: 110px;
     height: 110px;
-    object-fit: contain;
-    flex-shrink: 0;
   }
 
   .post-content {
@@ -69,7 +78,7 @@
       padding: 22px 0;
     }
 
-    .post-icon {
+    .blog-post .post-icon {
       width: 75px;
       height: 75px;
     }
@@ -88,17 +97,16 @@
   <section class="mood-index" aria-label="Mood index">
     <strong>Mood index</strong>
     <ul>
-      <li><img src="asset/mood-happy.png" width="16" height="16" alt=""> Happy</li>
-      <li><img src="asset/mood-calm.png" width="16" height="16" alt=""> Calm</li>
-      <li><img src="asset/mood-anxious.png" width="16" height="16" alt=""> Anxious</li>
-      <li><img src="asset/mood-sad.png" width="16" height="16" alt=""> Sad</li>
-      <li><img src="asset/mood-angry.png" width="16" height="16" alt=""> Angry</li>
+      <li><span class="mood-dot" style="--mood-color: #EBD52B" aria-hidden="true"></span> Happy</li>
+      <li><span class="mood-dot" style="--mood-color: #85AF79" aria-hidden="true"></span> Calm</li>
+      <li><span class="mood-dot" style="--mood-color: #F18448" aria-hidden="true"></span> Anxious</li>
+      <li><span class="mood-dot" style="--mood-color: #80A4CE" aria-hidden="true"></span> Sad</li>
+      <li><span class="mood-dot" style="--mood-color: #DA4C60" aria-hidden="true"></span> Angry</li>
     </ul>
   </section>
 
   <article class="blog-post">
-    <img class="post-icon" src="asset/mood-anxious.png" alt="Anxious">
-
+    <span class="mood-dot post-icon" style="--mood-color: #F18448" role="img" aria-label="Mood: Anxious"></span>
     <div class="post-content">
       <h2>Everything is Everywhere</h2>
       <p>Moving to a new city, starting university, and finding my way.</p>
