@@ -1,213 +1,107 @@
+<style>
+  .blog-posts {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 20px;
+  }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  .mood-index {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+    color: #333;
+    font-size: 14px;
+  }
 
-  <title>Jabrieya | Personal Blog</title>
+  .mood-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
 
-  <!-- IBM PLEX MONO FONT -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  .mood-index li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-  <style>
-    /* GENERAL STYLING */
-    * {
-      box-sizing: border-box;
-    }
+  .blog-post {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 28px 0;
+    border-bottom: 1px solid #e8e8e8;
+  }
 
-    body {
-      margin: 0;
-      background: #ffffff;
-      color: #222222;
-      font-family: 'IBM Plex Mono', monospace;
-    }
+  .post-icon {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
 
-    /* BLOG SECTION */
-    .blog-posts {
-      width: 100%;
-      max-width: 850px;
-      margin: 60px auto;
-      padding: 0 24px;
-    }
+  .post-content {
+    flex: 1;
+    min-width: 0;
+  }
 
-    /* INDIVIDUAL BLOG POSTS */
+  .post-content h2 {
+    font-size: 23px;
+    font-weight: 600;
+    margin: 8px 0;
+  }
+
+  .post-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 600px) {
     .blog-post {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      padding: 30px 0;
+      gap: 15px;
+      padding: 22px 0;
     }
 
-    /* POST ICONS */
     .post-icon {
-      width: 110px;
-      height: 110px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    /* POST CONTENT */
-    .post-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .post-category {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: #999999;
-      margin-bottom: 10px;
+      width: 75px;
+      height: 75px;
     }
 
     .post-content h2 {
-      font-size: 23px;
-      font-weight: 500;
-      margin: 0 0 10px;
+      font-size: 18px;
     }
 
     .post-content p {
-      font-size: 14px;
-      line-height: 1.8;
-      color: #777777;
-      margin: 0 0 14px;
-    }
-
-    /* READ MORE LINKS */
-    .read-more {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
-      color: #333333;
-      text-decoration: none;
-      transition: gap 0.2s ease;
     }
+  }
+</style>
 
-    .read-more:hover {
-      gap: 15px;
-    }
+<section class="blog-posts" aria-label="Blog posts">
+  <section class="mood-index" aria-label="Mood index">
+    <strong>Mood index</strong>
+    <ul>
+      <li><img src="asset/mood-happy.png" width="16" height="16" alt=""> Happy</li>
+      <li><img src="asset/mood-calm.png" width="16" height="16" alt=""> Calm</li>
+      <li><img src="asset/mood-anxious.png" width="16" height="16" alt=""> Anxious</li>
+      <li><img src="asset/mood-sad.png" width="16" height="16" alt=""> Sad</li>
+      <li><img src="asset/mood-angry.png" width="16" height="16" alt=""> Angry</li>
+    </ul>
+  </section>
 
-    .read-more:focus-visible {
-      outline: 2px solid #333333;
-      outline-offset: 4px;
-    }
+  <article class="blog-post">
+    <img class="post-icon" src="asset/mood-anxious.png" alt="Anxious">
 
-    /* MOBILE LAYOUT */
-    @media (max-width: 600px) {
-      .blog-posts {
-        margin: 30px auto;
-        padding: 0 18px;
-      }
-
-      .blog-post {
-        gap: 16px;
-        padding: 24px 0;
-      }
-
-      .post-icon {
-        width: 75px;
-        height: 75px;
-      }
-
-      .post-content h2 {
-        font-size: 18px;
-      }
-
-      .post-content p {
-        font-size: 13px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <main>
-    <section class="blog-posts">
-
-      <!-- BLOG POST 1 -->
-      <article class="blog-post">
-        <img
-          src="assets/mood-anxious.png"
-          alt=""
-          class="post-icon"
-        >
-
-        <div class="post-content">
-          <span class="post-category">Japan Life</span>
-
-          <h2>Everything is Everywhere</h2>
-
-          <p>
-            Moving to a new city, starting university,
-            and finding my way.
-          </p>
-
-          <a href="posts/kyoto.html" class="read-more">
-            Read More <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- BLOG POST 2 -->
-      <article class="blog-post">
-        <img
-          src="assets/"
-          alt=""
-        class="post-icon"
-        >
-
-        <div class="post-content">
-          <span class="post-category"></span>
-
-          <h2></h2>
-
-          <p>
-            
-          </p>
-
-          <a href="posts/journal.html" class="read-more">
-            Read More <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- BLOG POST 3 -->
-      <article class="blog-post">
-        <img
-          src="assets/.png"
-          alt=""
-          class="post-icon"
-        >
-
-        <div class="post-content">
-          <span class="post-category"></span>
-
-          <h2>B</h2>
-
-          <p>
-            
-          </p>
-
-          <a href="posts/university.html" class="read-more">
-            Read More <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-
-    </section>
-  </main>
-
-</body>
-</html>
-
-
-
-
-
+    <div class="post-content">
+      <h2>Everything is Everywhere</h2>
+      <p>Moving to a new city, starting university, and finding my way.</p>
+    </div>
+  </article>
+</section>
