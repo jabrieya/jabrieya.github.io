@@ -1,5 +1,9 @@
 <style>
   .blog-posts {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
     max-width: 850px;
     margin: 60px auto;
     padding: 0 20px;
@@ -7,22 +11,16 @@
     color: #222;
   }
 
-  .mood-index,
-  .mood-index ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
-  }
-
   .mood-index {
-    margin-bottom: 12px;
     font-size: 14px;
   }
 
   .mood-index ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     list-style: none;
-    margin: 0;
+    margin: 10px 0 0;
     padding: 0;
   }
 
@@ -41,12 +39,12 @@
     flex-shrink: 0;
   }
 
-  .blog-post {
+  .blog-posts .blog-post {
     display: flex;
     align-items: center;
     gap: 28px;
-    padding: 28px 0;
-    border-bottom: 1px solid #e8e8e8;
+    padding: 0;
+    border-bottom: 0;
   }
 
   .blog-post .post-icon {
@@ -73,9 +71,19 @@
   }
 
   @media (max-width: 600px) {
-    .blog-post {
+    .blog-posts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .mood-index ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .blog-posts .blog-post {
       gap: 15px;
-      padding: 22px 0;
     }
 
     .blog-post .post-icon {
@@ -94,7 +102,7 @@
 </style>
 
 <section class="blog-posts" aria-label="Blog posts">
-  <section class="mood-index" aria-label="Mood index">
+  <aside class="mood-index" aria-label="Mood index">
     <strong>Mood index</strong>
     <ul>
       <li><span class="mood-dot" style="--mood-color: #EBD52B" aria-hidden="true"></span> Happy</li>
@@ -103,7 +111,7 @@
       <li><span class="mood-dot" style="--mood-color: #80A4CE" aria-hidden="true"></span> Sad</li>
       <li><span class="mood-dot" style="--mood-color: #DA4C60" aria-hidden="true"></span> Angry</li>
     </ul>
-  </section>
+  </aside>
 
   <article class="blog-post">
     <span class="mood-dot post-icon" style="--mood-color: #F18448" role="img" aria-label="Mood: Anxious"></span>
